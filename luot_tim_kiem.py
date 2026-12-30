@@ -1,9 +1,13 @@
 def window_sums(counts, k):
-    # Tổng của mọi cửa sổ k giờ liên tiếp.
+    if k <= 0:
+        raise ValueError("k phải lớn hơn 0")
+    n = len(counts)
+    if k > n:
+        return []
     total = sum(counts[:k])
     result = [total]
-    for i in range(k, len(counts)):
-        total += counts[i]
+    for i in range(k, n):
+        total += counts[i] - counts[i - k]
         result.append(total)
     return result
 
